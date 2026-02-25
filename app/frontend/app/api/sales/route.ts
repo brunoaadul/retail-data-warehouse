@@ -1,9 +1,13 @@
 import { cachedJson, databaseErrorResponse } from "@/lib/api";
 import { financialKpis, queryOne, queryRows } from "@/lib/queries";
+import { getSalesPayload } from "@/lib/localData";
 
 export const runtime = "nodejs";
 
 export async function GET() {
+  if (!process.env.DATABASE_URL) {
+    return cachedJson(getSalesPayload());
+  }
   try {
     const [overview, annualTrend, monthlyTrend, markets, priorities] =
       await Promise.all([

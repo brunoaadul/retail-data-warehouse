@@ -1,9 +1,13 @@
 import { cachedJson, databaseErrorResponse } from "@/lib/api";
 import { queryRows } from "@/lib/queries";
+import { getRegionsPayload } from "@/lib/localData";
 
 export const runtime = "nodejs";
 
 export async function GET() {
+  if (!process.env.DATABASE_URL) {
+    return cachedJson(getRegionsPayload());
+  }
   try {
     const rows = await queryRows(`
       SELECT

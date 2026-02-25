@@ -1,10 +1,14 @@
 import { cachedJson, databaseErrorResponse } from "@/lib/api";
 import { compactCurrency, percent } from "@/lib/format";
 import { queryOne, queryRows } from "@/lib/queries";
+import { getTimePayload } from "@/lib/localData";
 
 export const runtime = "nodejs";
 
 export async function GET() {
+  if (!process.env.DATABASE_URL) {
+    return cachedJson(getTimePayload());
+  }
   try {
     const [summary, annual, quarterly, monthly, heatmap] = await Promise.all([
       queryOne<{

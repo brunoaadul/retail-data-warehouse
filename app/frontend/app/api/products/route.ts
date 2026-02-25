@@ -1,10 +1,14 @@
 import { cachedJson, databaseErrorResponse } from "@/lib/api";
 import { integer, percent } from "@/lib/format";
 import { queryOne, queryRows } from "@/lib/queries";
+import { getProductsPayload } from "@/lib/localData";
 
 export const runtime = "nodejs";
 
 export async function GET() {
+  if (!process.env.DATABASE_URL) {
+    return cachedJson(getProductsPayload());
+  }
   try {
     const [summary, categories, categoryMargins, subCategories, topProducts] =
       await Promise.all([
