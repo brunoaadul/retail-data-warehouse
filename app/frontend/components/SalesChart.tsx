@@ -10,18 +10,13 @@ import {
   YAxis,
 } from "recharts";
 import type { SalesPoint } from "@/types/dashboard";
+import { compactCurrency } from "@/lib/format";
 
 type SalesChartProps = {
   data: SalesPoint[];
 };
 
-const formatCurrency = (value: number) =>
-  new Intl.NumberFormat("en-US", {
-    notation: "compact",
-    style: "currency",
-    currency: "USD",
-    maximumFractionDigits: 1,
-  }).format(value);
+const formatCurrency = (value: number) => compactCurrency(value);
 
 export function SalesChart({ data }: SalesChartProps) {
   if (data.length === 0) {

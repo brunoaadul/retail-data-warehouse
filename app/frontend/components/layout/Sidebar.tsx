@@ -107,10 +107,10 @@ export function Sidebar() {
         <p className="font-semibold uppercase tracking-[0.16em] text-slate-500">
           Author
         </p>
-        <p className="mt-2 text-slate-300">Jovan Paić</p>
+        <p className="mt-2 text-slate-300">Bruno Adul</p>
         <a
           className="mt-1 block text-slate-300 transition hover:text-white"
-          href="https://github.com/jpaic/retail-data-warehouse"
+          href="https://github.com/brunoaadul/retail-data-warehouse"
           rel="noreferrer"
           target="_blank"
         >

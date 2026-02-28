@@ -1,12 +1,13 @@
 import { ChartCard } from "@/components/cards/ChartCard";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { compactCurrency } from "@/lib/format";
 
 const insightGroups = [
   {
     title: "Revenue & Scale",
     tone: "border-blue-600",
     insights: [
-      "$12.6M across 51,290 order lines with steady year-over-year growth in the source dataset.",
+      `${compactCurrency(12_642_905)} across 51,290 order lines with steady year-over-year growth in the source dataset.`,
       "APAC and EU behave like core markets worth defending first in any growth plan.",
       "Order-priority mix should be monitored because urgency can quietly change fulfillment cost.",
     ],

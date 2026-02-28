@@ -28,7 +28,7 @@ export function useApiData<T>(url: string) {
       setError(null);
 
       try {
-        const response = await fetch(url);
+        const response = await fetch(url, { cache: "no-store" });
 
         if (!response.ok) {
           throw new Error(`Request failed: ${url}`);
@@ -112,5 +112,5 @@ function setCachedPayload<T>(url: string, payload: T) {
 }
 
 function cacheKey(url: string) {
-  return `retail-dashboard:${url}`;
+  return `retail-dashboard:usd-kes-v1:${url}`;
 }
