@@ -38,6 +38,7 @@ export function loadLocalOrders(): OrderRow[] {
   if (cachedRows) return cachedRows;
 
   const candidates = [
+    path.resolve(process.cwd(), "demo/orders_clean.csv"),
     path.resolve(process.cwd(), "../../data/cleaned/orders_clean.csv"),
     path.resolve(process.cwd(), "data/cleaned/orders_clean.csv"),
   ];

@@ -2,7 +2,7 @@
 
 An end-to-end retail analytics project built on the Global Superstore dataset.
 
-The project covers source ingestion, staging, data quality validation, dimensional modelling, SQL mart views, Power BI reporting, and a modern Next.js dashboard connected to PostgreSQL through API routes.
+The project covers source ingestion, staging, data quality validation, dimensional modelling, SQL mart views, Power BI reporting, and a modern Next.js dashboard. The dashboard can run as a self-contained demo using its bundled dataset or connect to PostgreSQL through API routes.
 
 Dataset scale:
 
@@ -12,11 +12,9 @@ Dataset scale:
 
 ---
 
-## Live Demo
+## Dashboard
 
-**[Retail Analytics Dashboard](https://jpaic-retail-dwh.vercel.app)**  
-
-The Next.js dashboard is the main serving/presentation layer. It reads from PostgreSQL through API routes and is designed for Vercel deployment
+The Next.js dashboard is the main serving/presentation layer. It supports a no-database demo mode from the cleaned dataset bundled with the frontend, as well as PostgreSQL-backed API routes, and is designed for Vercel deployment.
 
 
 ---
@@ -67,7 +65,9 @@ marts.vw_* dashboard views
           Vercel
 ```
 
-The browser never connects directly to PostgreSQL. The web dashboard consumes JSON from Next.js API routes, and those routes query only the SQL mart/views layer.
+The browser never connects directly to PostgreSQL. The web dashboard consumes JSON from Next.js API routes. In database mode, routes query only the SQL mart/views layer; in demo mode, they aggregate the bundled cleaned dataset.
+
+For a standalone Vercel demo, deploy `app/frontend` as the project root and leave `DATABASE_URL` unset. The API routes then serve the bundled demo dataset. Set `DATABASE_URL` only when connecting to a live PostgreSQL warehouse.
 
 ---
 
@@ -295,6 +295,9 @@ RetailDataWarehouse/
 |   +---frontend/                  <- Next.js dashboard + API presentation layer
 |       |   README.md
 |       |   package.json
+|       +---demo/                  <- Bundled dataset for database-free Vercel demo
+|       |       README.md
+|       |       orders_clean.csv
 |       |   package-lock.json
 |       |   tsconfig.json
 |       |   next.config.ts

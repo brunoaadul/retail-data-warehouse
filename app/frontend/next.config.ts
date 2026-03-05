@@ -1,7 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  outputFileTracingIncludes: {
+    "/api/*": ["./demo/orders_clean.csv"],
+  },
 };
 
 export default nextConfig;
