@@ -14,6 +14,8 @@ Dataset scale:
 
 ## Dashboard
 
+**[Retail Analytics Dashboard](https://retail-data-warehouse-delta.vercel.app/)**
+
 The Next.js dashboard is the main serving/presentation layer. It supports a no-database demo mode from the cleaned dataset bundled with the frontend, as well as PostgreSQL-backed API routes, and is designed for Vercel deployment.
 
 
